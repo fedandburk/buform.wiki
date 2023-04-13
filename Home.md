@@ -23,6 +23,6 @@ The library provides a user-friendly API that simplifies form creation and input
 - Provides a set of default items, like text, switch, button, date and time pickers, etc.
 - Supports custom item types and UI implementation overrides for existing items
 
-## Xamarin Linker
+## Xamarin linker
 
 This library is optimised to use with `Link All` linker option.
