@@ -1,0 +1,118 @@
+## Text Item
+
+`TextFormItem` can handle single-line user input and optionally display a placeholder or a label:
+
+```csharp
+new TextFormItem(() => model.Text)
+{
+  Label = "Label",
+  Placeholder = "Placeholder",
+  InputType = TextInputType.Default
+}
+```
+
+In a case, when the target property type is not a simple string, a value converter needs to be specified:
+
+```csharp
+new TextFormItem<int?>(
+  () => model.Number,
+  text => int.TryParse(text, out var number) ? number : null
+)
+{
+  Label = "Label",
+  Placeholder = "Placeholder",
+  InputType = TextInputType.Number
+}
+```
+
+This item also supports different text input types and displays an appropriate keyboard:
+
+```csharp
+enum FormTextInputType
+{
+  Default,
+  NumberAndPunctuation,
+  Number,
+  Decimal,
+  Phone,
+  Url,
+  EmailAddress
+}
+```
+
+|iOS|Android|
+|--|--|
+![Text%20iOS](https://user-images.githubusercontent.com/4447833/231847318-37831b84-e4dd-44a0-a40a-c7d65d62b5c2.png)|
+
+## Switch Item
+
+`SwitchFormItem` takes a `bool` value and displays a switch:
+
+```csharp
+new SwitchFormItem(() => model.IsEnabled)
+{
+  Label = "Label"
+}
+```
+
+|iOS|Android|
+|--|--|
+![Switch%20iOS](https://user-images.githubusercontent.com/4447833/231847412-a1407430-a67f-4999-b929-4c4637050007.png)|
+
+## Button Item
+
+`ButtonFormItem` takes an `ICommand` and displays a plain button.
+
+This item listens to `CanExecuteChanged` event and disables the button accordingly.
+
+```csharp
+new ButtonFormItem(() => Command)
+{
+  Label = "Label",
+  InputType = ButtonInputType.Default
+}
+```
+
+The button can have different tinting, depending on the specified input type:
+
+```csharp
+enum FormButtonInputType
+{
+  Default,
+  Done,
+  Destructive
+}
+```
+
+|iOS|Android|
+|--|--|
+![Button%20iOS](https://user-images.githubusercontent.com/4447833/231847491-aea96d5a-4b22-4b1c-91d1-09761202adb9.png)
+
+## Segments Item
+
+`SegmentsFormItem` provides an ability to select a single value from a provided set of possible values.
+
+```csharp
+new SegmentsFormItem(
+  () => Type
+  "FTP",
+  "FTP-SSL",
+  "WebDAW"
+)
+```
+
+In a case, when the target property type is not a simple string, a value formatter needs to be specified:
+
+```csharp
+new SegmentsFormItem<ConnectionType>(
+  () => Type,
+  new ConnectionTypeFormatter(),
+  ConnectionType.Ftp,
+  ConnectionType.FtpSsl,
+  ConnectionType.WebDav
+)
+```
+
+|iOS|Android|
+|--|--|
+![Segments%20Item%20iOS](https://user-images.githubusercontent.com/4447833/231847585-9cb58168-066d-4594-9e7f-9da9ba5a6900.png)|
