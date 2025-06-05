@@ -1,4 +1,4 @@
-Buform is a library specifically designed for Xamarin developers, offering a solution for creating and managing forms in mobile apps.
+Buform is a library specifically designed for .NET iOS/Android (Xamarin) developers, offering a solution for creating and managing forms in mobile apps.
 
 With Buform, Xamarin developers can easily design and implement various types of forms, such as settings forms, registration forms, and more, with flexible and customizable form components.
 
