@@ -18,7 +18,7 @@ The library provides a user-friendly API that simplifies form creation and input
 
 This library is optimised to use with `Link All` linker option.
 
-## Terminology
+## Glossary
 
 - `Target` is a model to interact with
 - `Form` is a mapper between `Target` and UI
