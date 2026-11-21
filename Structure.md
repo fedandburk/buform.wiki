@@ -1,35 +1,72 @@
-## Form structure
+## Terms
 
-Basically, the form is a subclass of `ObservableCollection` containing other `ObservableCollection`-based groups, so the initialization can be done using a [collection initializer](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers#collection-initializers):
+- `Target`: the object that the form reads and writes, usually a view model
+- `Form`: one screen, which links the target to the UI and holds the groups
+- `Group`: a section of the screen, which holds the items
+- `List group`: a group that creates one item for each element of a collection
+- `Item`: one row, which binds to one property or command of the target
+- `Option`: one value that a picker or a segments item shows
+- `Cell`: the iOS view of an item
+- `View holder`: the Android view of an item
+- `Header` and `Footer`: the views above and below a group
+- `Group handler`: the platform code that controls selection and editing in a group
+
+## Form
+
+The form is an `ObservableCollection` of groups, and a group is a collection of items. A [collection initializer](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers#collection-initializers) builds the whole screen in one expression:
 
 ```csharp
-Form = new Form(target: this)
+Form = new Form(this)
 {
-  new TextFormGroup
-  {
-    new ButtonFormItem(() => ACommand)
+    new LabeledFormGroup("Connection")
     {
-      Label = "Button A"
-    }
-  },
-  new TextFormGroup
-  {
-    new ButtonFormItem(() => BCommand)
+        new TextInputFormItem(() => Server) { Label = "Server" },
+        new SwitchFormItem(() => IsAnonymous)
+        {
+            Label = "Anonymous",
+            ValueChangedCallback = (form, value) => form[() => Password]!.IsVisible = !value,
+        },
+        new TextInputFormItem(() => Password) { Label = "Password", IsSecure = true },
+    },
+    new LabeledFormGroup
     {
-      Label = "Button B"
-    }
-  }
+        new ButtonFormItem(ConnectCommand) { Label = "Connect", Style = ButtonStyle.Done },
+    },
 };
 ```
 
-The form supports all the methods from `ObservableCollection` to manipulate groups and items: `Add`, `Remove`, `RemoveAt`, `Clear`, `Reset` and `Move`.
+An item can bind only to a property that the target declares. If the target does not declare the property, the form throws when it initializes the item.
 
-All the changes will be dynamically and nicely reflected on the UI.
+## Changes
 
-## Form items access
+The UI shows all changes to the form at once, with animation:
 
-To avoid storing references for created form items, items can be accessed right from the form by calling following methods and indexers:
+- the form has the methods of `ObservableCollection` for groups: `Add`, `Insert`, `Remove`, `RemoveAt`, `Move` and `Clear`
+- a group has `Add`, `Insert`, `Remove`, `Move` and `Clear` for items
+- an item has `IsVisible`, which shows or hides the item
 
-- `Form.GetItem<ButtonFormItem>(() => ACommand)`
-- `Form.GetItem(() => ACommand)`
-- `Form[() => ACommand]`
+The indices of the group methods count all items of the group, hidden items included.
+
+## Item access
+
+The form finds an item by the property that the item binds to, so the screen code does not have to keep references to its items:
+
+- `Form.GetItem<TextInputFormItem>(() => Server)` returns the item as its type
+- `Form.GetItem(() => Server)` and `Form[() => Server]` return the item as `IFormItem`
+- `Form.GetItem(nameof(Server))` and `Form[nameof(Server)]` find the item by the property name
+
+Each method returns `null` when the form has no item for the property. The form finds hidden items too.
+
+## Read-only mode
+
+`Form.IsReadOnly` makes the whole screen read-only. The form applies the value to all items, hidden items and items added later included. `IsReadOnly` on an item makes only that item read-only.
+
+## Value changes
+
+- `ValueChangedCallback` on an item runs when the value of that item changes, and receives the form and the new value
+- `Form.ValueChanged` occurs when the value of any item changes, and gives the property name of the item
+
+## Lifetime
+
+A form disposes its groups when it is disposed, and a group disposes an item when the item leaves the group. The screen disposes its form when the screen closes.
+
