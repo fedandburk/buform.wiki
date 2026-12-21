@@ -39,13 +39,15 @@ An item can bind only to a property that the target declares. If the target does
 
 ## Changes
 
-The UI shows all changes to the form at once, with animation:
+The UI shows all changes to the form at once, with animation by default:
 
 - the form has the methods of `ObservableCollection` for groups: `Add`, `Insert`, `Remove`, `RemoveAt`, `Move` and `Clear`
 - a group has `Add`, `Insert`, `Remove`, `Move` and `Clear` for items
 - an item has `IsVisible`, which shows or hides the item
 
 The indices of the group methods count all items of the group, hidden items included.
+
+In a native iOS form, `RowAnimation` of `FormTableViewSource` sets the animation of inserted and deleted rows and sections, `Automatic` by default. With `None`, the table shows changes without animation. On Android, the item animator of the `RecyclerView` controls the animation.
 
 ## Item access
 
