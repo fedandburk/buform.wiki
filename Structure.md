@@ -43,9 +43,14 @@ The UI shows all changes to the form at once, with animation by default:
 
 - the form has the methods of `ObservableCollection` for groups: `Add`, `Insert`, `Remove`, `RemoveAt`, `Move` and `Clear`
 - a group has `Add`, `Insert`, `Remove`, `Move` and `Clear` for items
+- a group has `IsVisible`, which shows or hides the group with its header and footer
 - an item has `IsVisible`, which shows or hides the item
 
-The indices of the group methods count all items of the group, hidden items included.
+The indices of the form methods count all groups, hidden groups included. The indices of the group methods count all items of the group, hidden items included.
+
+`Form.VisibleGroups` lists the groups that the UI shows, in the order of the form.
+
+A list with an empty state uses two groups: the list group and a group with the state item. The screen shows one of the two groups with `IsVisible`.
 
 In a native iOS form, `RowAnimation` of `FormTableViewSource` sets the animation of inserted and deleted rows and sections, `Automatic` by default. With `None`, the table shows changes without animation. On Android, the item animator of the `RecyclerView` controls the animation.
 
@@ -57,11 +62,11 @@ The form finds an item by the property that the item binds to, so the screen cod
 - `Form.GetItem(() => Server)` and `Form[() => Server]` return the item as `IFormItem`
 - `Form.GetItem(nameof(Server))` and `Form[nameof(Server)]` find the item by the property name
 
-Each method returns `null` when the form has no item for the property. The form finds hidden items too.
+Each method returns `null` when the form has no item for the property. The form finds hidden items and the items of hidden groups too.
 
 ## Read-only mode
 
-`Form.IsReadOnly` makes the whole screen read-only. The form applies the value to all items, hidden items and items added later included. `IsReadOnly` on an item makes only that item read-only.
+`Form.IsReadOnly` makes the whole screen read-only. The form applies the value to all items, hidden items, items of hidden groups and items added later included. `IsReadOnly` on an item makes only that item read-only.
 
 ## Value changes
 
