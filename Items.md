@@ -1,9 +1,29 @@
 ## Text Item
 
-`TextFormItem` can handle single-line user input and optionally display a placeholder or a label:
+`TextFormItem` shows a value that the user cannot edit. With a label, the row shows the label at the start and the value at the end:
 
 ```csharp
-new TextFormItem(() => model.Text)
+new TextFormItem<DateTime>(() => model.Date)
+{
+  Label = "Date",
+  Formatter = value => value.ToLongDateString()
+}
+```
+
+Without a label, or with an empty label, the row shows only the value:
+
+```csharp
+new TextFormItem<string>(() => model.Text)
+```
+
+A long value wraps.
+
+## Text Input Item
+
+`TextInputFormItem` can handle single-line user input and optionally display a placeholder or a label:
+
+```csharp
+new TextInputFormItem(() => model.Text)
 {
   Label = "Label",
   Placeholder = "Placeholder",
@@ -14,7 +34,7 @@ new TextFormItem(() => model.Text)
 In a case, when the target property type is not a simple string, a value converter needs to be specified:
 
 ```csharp
-new TextFormItem<int?>(
+new TextInputFormItem<int?>(
   () => model.Number,
   text => int.TryParse(text, out var number) ? number : null
 )
@@ -28,7 +48,7 @@ new TextFormItem<int?>(
 This item also supports different text input types and displays an appropriate keyboard:
 
 ```csharp
-enum FormTextInputType
+enum TextInputType
 {
   Default,
   NumberAndPunctuation,
