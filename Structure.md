@@ -66,7 +66,9 @@ Each method returns `null` when the form has no item for the property. The form 
 
 ## Read-only mode
 
-`Form.IsReadOnly` makes the whole screen read-only. The form applies the value to all items, hidden items, items of hidden groups and items added later included. `IsReadOnly` on an item makes only that item read-only.
+`Form.IsReadOnly` makes the whole screen read-only, hidden items, items of hidden groups and items added later included. `IsReadOnly` on an item makes only that item read-only.
+
+An item is read-only when its own `IsReadOnly` or `Form.IsReadOnly` is `true`. The form does not change the value that is set on an item, so each item returns to its own state when `Form.IsReadOnly` becomes `false`.
 
 ## Value changes
 
