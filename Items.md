@@ -81,26 +81,39 @@ new SwitchFormItem(() => model.IsEnabled)
 
 ## Button Item
 
-`ButtonFormItem` takes an `ICommand` and displays a plain button.
-
-This item listens to `CanExecuteChanged` event and disables the button accordingly.
+`ButtonFormItem` takes an `ICommand` and displays a plain button. The button is disabled while `CanExecute` of the command is `false`, and it follows `CanExecuteChanged`.
 
 ```csharp
-new ButtonFormItem(() => Command)
+new ButtonFormItem(Command)
 {
   Label = "Label",
-  InputType = ButtonInputType.Default
+  Style = ButtonStyle.Default
 }
 ```
 
-The button can have different tinting, depending on the specified input type:
+`Style` sets the look of the button:
 
 ```csharp
-enum FormButtonInputType
+enum ButtonStyle
 {
   Default,
   Done,
   Destructive
+}
+```
+
+`IsBusy` shows that the operation of the button is in progress. While it is `true`, the row shows a spinner at its end, and the button is disabled. The app sets the property:
+
+```csharp
+item.IsBusy = true;
+
+try
+{
+  await ConnectAsync();
+}
+finally
+{
+  item.IsBusy = false;
 }
 ```
 
